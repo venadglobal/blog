@@ -60,6 +60,9 @@
   .verdict{background:linear-gradient(160deg,#1e7a49,#14532d 55%,#0b2e1f);color:#fff8ec;border:1px solid rgba(245,200,107,.7);border-radius:16px;padding:22px;text-align:center;margin-top:28px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),5px 5px 0 rgba(122,75,18,.5),12px 16px 28px rgba(0,0,0,.3)}
   .verdict p{margin-bottom:8px}
   .verdict strong{color:var(--gold)}
+  .visit{text-align:center;margin:26px 0 4px!important}
+  .visit a{display:inline-block;background:linear-gradient(160deg,#ffe9bd,#f5c86b 55%,#d99a2b);color:#431407;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;border:1px solid rgba(122,75,18,.55);box-shadow:inset 0 2px 0 #ffffff,4px 4px 0 rgba(122,75,18,.5),10px 14px 24px rgba(122,75,18,.25)}
+  .visit a:hover{text-decoration:underline}
   .sign{margin-top:30px;font-size:1.15rem;line-height:1.7}
   .sign b{color:var(--gold)}
   .blog-links{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px}
@@ -144,6 +147,8 @@
       <p><strong>Verdict:</strong> Cake approved. Flavour set sail. Partnership pending. Notice ready.</p>
       <p>Enjoy Every Bite.</p>
     </div>
+
+    <p class="visit"><a id="shipSiteLink" href="https://shipinthemouth.in/" target="_blank" rel="noopener">Visit Ship in the Mouth &rarr; shipinthemouth.in</a></p>
   </section>
 
   <div class="blog-links">
@@ -170,6 +175,11 @@
       gtag('event', 'aleena_cake_video_play', {event_category: 'engagement'});
       videoPlayed = true;
     }
+  });
+
+  // Ship in the Mouth website click event for GA4
+  document.getElementById('shipSiteLink').addEventListener('click', () => {
+    if (typeof gtag === 'function') gtag('event', 'ship_in_the_mouth_site_click', {event_category: 'engagement'});
   });
 
   // Gentle snowfall
